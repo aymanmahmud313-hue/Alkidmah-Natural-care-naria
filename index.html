@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আল খিদমাহ ন্যাচারাল কেয়ার - নড়িয়া শাখা</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#ff9800;--g:#14803c;--bg:#f5f6fa;--c:#fff;--t:#1d222b}
+*{box-sizing:border-box;margin:0;font-family:'Hind Siliguri',sans-serif}
+body{background:var(--bg);color:var(--t);padding-bottom:80px}
+header{position:sticky;top:0;background:var(--o);display:flex;align-items:center;gap:8px;padding:10px 12px;z-index:5;color:#fff}
+header b{flex:1;line-height:1.2;font-size:17px}header small{display:block;font-weight:400}
+.ic{width:42px;height:42px;border:0;border-radius:9px;background:#fff;color:var(--o);display:grid;place-items:center;font-size:20px;text-decoration:none;flex:none}
+.ic svg{width:22px;height:22px;fill:currentColor}
+#menu{position:fixed;top:62px;right:10px;background:#fff;border-radius:10px;box-shadow:0 8px 30px #0003;z-index:9;display:none;min-width:180px}
+#menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:13px 16px;font-size:16px;color:var(--t)}
+main{max-width:900px;margin:auto;padding:12px}
+.hero{background:linear-gradient(135deg,#fff3da,#e8f5e9);border-radius:18px;padding:28px 18px;text-align:center;color:var(--g)}
+.hero h1{font-size:24px}
+h2{margin:18px 0 10px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.card{background:var(--c);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:1;background:#eaf3e6;display:grid;place-items:center;font-size:54px;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover}
+.off{position:absolute;top:8px;right:8px;background:var(--o);color:#fff;font-size:12px;border-radius:20px;padding:2px 8px}
+.card h3{font-size:15px;padding:8px 10px 0;flex:1}
+.price{padding:4px 10px 8px;font-weight:700;font-size:19px}.price s{color:#999;font-size:14px;font-weight:400}
+.row{display:flex;gap:6px;padding:0 6px 6px}
+.btn{flex:1;border:1px solid var(--o);background:var(--o);color:#fff;border-radius:9px;padding:9px 4px;font-size:14px;font-weight:600}
+.btn.line{background:#fff;color:var(--o)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px;box-shadow:0 -3px 14px #0001;z-index:6}
+nav .ic{position:relative}
+#count{position:absolute;top:0;right:0;background:#e53935;color:#fff;border-radius:20px;font-size:12px;padding:0 6px}
+dialog{border:0;border-radius:16px;padding:16px;width:min(94vw,440px);max-height:85vh;margin:auto;color:var(--t)}
+dialog::backdrop{background:#0007}
+input,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
+.item button{border:1px solid #ddd;background:#fff;border-radius:6px;padding:3px 10px}
+footer{background:var(--o);color:#fff;text-align:center;padding:22px;margin-top:24px}footer a{color:#fff}
+</style>
+</head>
+<body>
+<header>
+<b>আল খিদমাহ ন্যাচারাল কেয়ার<small>নড়িয়া শাখা</small></b>
+<a class="ic call" aria-label="কল"></a>
+<a class="ic wa" aria-label="হোয়াটসঅ্যাপ"></a>
+<button class="ic" onclick="menu.style.display=menu.style.display=='block'?'none':'block'" aria-label="মেনু">⋮</button>
+</header>
+<div id="menu">
+<button onclick="home()">হোম</button>
+<button onclick="openCart()">কার্ট</button>
+<button onclick="openAdmin()">এডমিন প্যানেল</button>
+</div>
+<main>
+<div class="hero"><h1>প্রাকৃতিক যত্ন, আপনার কাছেই</h1><p>ঘরে বসে হোয়াটসঅ্যাপে অর্ডার করুন</p></div>
+<h2>আমাদের পণ্য</h2>
+<div class="grid" id="grid"></div>
+</main>
+<footer>আল খিদমাহ ন্যাচারাল কেয়ার, নড়িয়া শাখা<br><a class="tel">01794774751</a></footer>
+<nav>
+<button class="ic" onclick="home()" aria-label="হোম">🏠</button>
+<a class="ic call" aria-label="কল"></a>
+<button class="ic" onclick="openCart()" aria-label="কার্ট">🛒<span id="count">0</span></button>
+<a class="ic wa" aria-label="হোয়াটসঅ্যাপ"></a>
+</nav>
+<dialog id="box"></dialog>
+<script>
+const PHONE='01794774751',WA='https://wa.me/88'+PHONE;
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{alert('সেভ হয়নি, ছোট ছবি দিন')}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let products=load('ak_p',[
+['গুড বডি হালুয়া',850,1250],['জাইফা বেবি ফুড (৪০০ গ্রাম)',700,798],
+['অ্যান্টি একনি সিরাম',700,826],['হোয়াইটেনিং সিরাম',700,826],
+['অ্যালোভেরা শ্যাম্পু',450,698],['হেয়ার কেয়ার অয়েল',450,698],
+['স্কিন বিউটি সোপ',750,900]].map((a,i)=>({id:i+1,name:a[0],price:a[1],old:a[2],img:''})));
+let cart=load('ak_c',{});
+
+const callSvg='<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.3 0 .7-.2 1z"/></svg>';
+const waSvg='<svg viewBox="0 0 24 24" style="color:#25d366"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.100-1.300A10 10 0 1 0 12 2zm5.200 14c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .200-3.300-.700-2.800-1.100-4.500-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.900s.7-2 1-2.300c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.500l.9 2.100c.1.2 0 .4-.1.5l-.6.700c-.1.2-.2.300 0 .600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.400 2.400 1.500.3.100.5.100.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.100.5.200.5.3.1.100.1.6-.1 1.100z"/></svg>';
+document.querySelectorAll('.call').forEach(a=>{a.href='tel:'+PHONE;a.innerHTML=callSvg});
+document.querySelectorAll('.wa').forEach(a=>{a.href=WA;a.target='_blank';a.innerHTML=waSvg});
+document.querySelector('.tel').href='tel:'+PHONE;
+
+function render(){
+$('grid').innerHTML=products.map(p=>`<article class="card"><div class="pic">${p.img?`<img src="${p.img}" alt="">`:'🌿'}${p.old>p.price?`<span class="off">${Math.round((1-p.price/p.old)*100)}% ছাড়</span>`:''}</div><h3>${esc(p.name)}</h3><div class="price">৳${p.price} ${p.old>p.price?`<s>৳${p.old}</s>`:''}</div><div class="row"><button class="btn line" onclick="add(${p.id})">কার্টে রাখুন</button><button class="btn" onclick="add(${p.id});openCart()">অর্ডার করুন</button></div></article>`).join('');
+$('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+}
+function add(id,n=1){cart[id]=(cart[id]||0)+n;if(cart[id]<1)delete cart[id];save('ak_c',cart);render()}
+function show(h){menu.style.display='none';$('box').innerHTML=h+'<button class="btn line" style="width:100%;margin-top:8px" onclick="box.close()">বন্ধ করুন</button>';if(!$('box').open)$('box').showModal()}
+const lines=()=>products.filter(p=>cart[p.id]);
+function openCart(){
+const total=lines().reduce((s,p)=>s+p.price*cart[p.id],0);
+show('<h2>আপনার কার্ট</h2>'+(total?lines().map(p=>`<div class="item"><span>${esc(p.name)}<br>৳${p.price} × ${cart[p.id]}</span><span><button onclick="add(${p.id},-1);openCart()">−</button> <button onclick="add(${p.id});openCart()">+</button></span></div>`).join('')+`<h3>মোট: ৳${total} (ডেলিভারি চার্জ আলাদা)</h3><input id="cn" placeholder="আপনার নাম"><input id="cp" type="tel" placeholder="মোবাইল নম্বর"><textarea id="ca" placeholder="পুরো ঠিকানা"></textarea><button class="btn" style="width:100%" onclick="order(${total})">হোয়াটসঅ্যাপে অর্ডার পাঠান</button>`:'<p>কার্ট খালি। পণ্য বেছে নিন।</p>'));
+}
+function order(total){
+const n=$('cn').value.trim(),p=$('cp').value.trim(),a=$('ca').value.trim();
+if(!n||!p||!a)return alert('নাম, মোবাইল ও ঠিকানা দিন');
+const m=`নতুন অর্ডার\n${lines().map(x=>`${x.name} × ${cart[x.id]}`).join('\n')}\nমোট: ৳${total}\nনাম: ${n}\nমোবাইল: ${p}\nঠিকানা: ${a}`;
+open(WA+'?text='+encodeURIComponent(m),'_blank');
+}
+function openAdmin(){
+show(`<h2>এডমিন প্যানেল</h2><input id="an" placeholder="পণ্যের নাম"><input id="ap" type="number" placeholder="দাম"><input id="ao" type="number" placeholder="আগের দাম"><input id="ai" type="file" accept="image/*"><input type="hidden" id="aid"><button class="btn" style="width:100%" onclick="saveProduct()">পণ্য সেভ করুন</button>`+products.map(p=>`<div class="item"><span>${esc(p.name)} - ৳${p.price}</span><span><button onclick="edit(${p.id})">এডিট</button> <button onclick="del(${p.id})">মুছুন</button></span></div>`).join(''));
+}
+function edit(id){const p=products.find(x=>x.id==id);$('aid').value=id;$('an').value=p.name;$('ap').value=p.price;$('ao').value=p.old||'';$('box').scrollTop=0}
+function del(id){if(!confirm('পণ্যটি মুছবেন?'))return;products=products.filter(p=>p.id!=id);delete cart[id];save('ak_p',products);save('ak_c',cart);render();openAdmin()}
+async function shrink(f){const b=await createImageBitmap(f),c=document.createElement('canvas'),s=Math.min(1,500/b.width);c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.75)}
+async function saveProduct(){
+const name=$('an').value.trim(),price=+$('ap').value,old=+$('ao').value,f=$('ai').files[0],id=+$('aid').value;
+if(!name||price<=0)return alert('নাম ও দাম দিন');
+const img=f?await shrink(f):null;
+let p=products.find(x=>x.id==id);
+if(!p)products.push(p={id:Date.now(),img:''});
+Object.assign(p,{name,price,old});if(img)p.img=img;
+save('ak_p',products);render();openAdmin();
+}
+function home(){menu.style.display='none';$('box').close();scrollTo({top:0,behavior:'smooth'})}
+render();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getFirestore,collection,doc,getDoc,setDoc,deleteDoc,onSnapshot,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+const app=initializeApp({
+apiKey:"AIzaSyDmPqDGME4TVi_DU9JqnNVybrMoLZdLZ-E",
+authDomain:"al-khidma-natural-care-naria.firebaseapp.com",
+projectId:"al-khidma-natural-care-naria",
+storageBucket:"al-khidma-natural-care-naria.firebasestorage.app",
+messagingSenderId:"476180406870",
+appId:"1:476180406870:web:1f083d276c2e2a786bd1f7"
+});
+const db=getFirestore(app),auth=getAuth(app),col=collection(db,'products');
+const ref=id=>doc(db,'products',String(id));
+let filled=false;
+onSnapshot(col,s=>{
+if(s.empty&&!filled)return;
+filled=true;
+products=s.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);
+render();
+},e=>console.error(e));
+
+const panel=window.openAdmin;
+window.openAdmin=async()=>{
+await auth.authStateReady();
+const u=auth.currentUser;
+if(!u){show('<h2>এডমিন লগইন</h2><input id="em" type="email" placeholder="ইমেইল"><input id="pw" type="password" placeholder="পাসওয়ার্ড"><button class="btn" style="width:100%" onclick="login()">লগইন করুন</button>');return}
+let ok=false;
+try{ok=(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){console.error(e)}
+if(!ok){show(`<h2>অনুমতি নেই</h2><p>Firestore-এ admins কালেকশনে এই UID দিয়ে ডকুমেন্ট বানান:</p><input readonly value="${u.uid}"><button class="btn" style="width:100%" onclick="logout()">লগআউট</button>`);return}
+panel();
+$('box').insertAdjacentHTML('afterbegin',(filled?'':'<button class="btn" style="width:100%;margin-bottom:8px" onclick="seed()">বর্তমান পণ্যগুলো ডাটাবেসে তুলুন (প্রথমবার)</button>')+'<button class="btn line" style="width:100%" onclick="logout()">লগআউট</button>');
+};
+window.login=async()=>{
+try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value);openAdmin()}
+catch(e){alert('লগইন হয়নি। ইমেইল ও পাসওয়ার্ড দেখুন।')}
+};
+window.logout=async()=>{await signOut(auth);$('box').close()};
+const run=async f=>{try{await f();openAdmin()}catch(e){console.error(e);alert('সেভ হয়নি: '+e.code)}};
+window.seed=()=>run(async()=>{const b=writeBatch(db);products.forEach(p=>b.set(ref(p.id),p));await b.commit()});
+window.del=id=>{
+if(!filled)return alert('আগে পণ্যগুলো ডাটাবেসে তুলুন');
+if(confirm('পণ্যটি মুছবেন?'))run(()=>deleteDoc(ref(id)));
+};
+window.saveProduct=()=>{
+if(!filled)return alert('আগে পণ্যগুলো ডাটাবেসে তুলুন');
+const name=$('an').value.trim(),price=+$('ap').value,old=+$('ao').value,f=$('ai').files[0],id=+$('aid').value||Date.now();
+if(!name||price<=0)return alert('নাম ও দাম দিন');
+run(async()=>{
+const p=products.find(x=>x.id==id);
+const img=f?await shrink(f):(p?p.img:'');
+await setDoc(ref(id),{id,name,price,old,img});
+});
+};
+</script>
+</body>
+</html>
