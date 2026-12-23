@@ -1,11 +1,12 @@
-<!doctype html>
-<html lang="bn">
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' b:responsive='true'>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset='utf-8'/>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
 <title>আল খিদমাহ ন্যাচারাল কেয়ার - নড়িয়া শাখা</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
+<link href='https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&amp;display=swap' rel='stylesheet'/>
+<b:skin><![CDATA[
 :root{--o:#ff9800;--g:#14803c;--bg:#f5f6fa;--c:#fff;--t:#1d222b}
 *{box-sizing:border-box;margin:0;font-family:'Hind Siliguri',sans-serif}
 body{background:var(--bg);color:var(--t);padding-bottom:80px}
@@ -38,7 +39,8 @@ input,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border
 .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
 .item button{border:1px solid #ddd;background:#fff;border-radius:6px;padding:3px 10px}
 footer{background:var(--o);color:#fff;text-align:center;padding:22px;margin-top:24px}footer a{color:#fff}
-</style>
+#hide{display:none}
+]]></b:skin>
 </head>
 <body>
 <header>
@@ -57,7 +59,7 @@ footer{background:var(--o);color:#fff;text-align:center;padding:22px;margin-top:
 <h2>আমাদের পণ্য</h2>
 <div class="grid" id="grid"></div>
 </main>
-<footer>আল খিদমাহ ন্যাচারাল কেয়ার, নড়িয়া শাখা<br><a class="tel">01794774751</a></footer>
+<footer>আল খিদমাহ ন্যাচারাল কেয়ার, নড়িয়া শাখা<br/><a class="tel">01794774751</a></footer>
 <nav>
 <button class="ic" onclick="home()" aria-label="হোম">🏠</button>
 <a class="ic call" aria-label="কল"></a>
@@ -66,6 +68,7 @@ footer{background:var(--o);color:#fff;text-align:center;padding:22px;margin-top:
 </nav>
 <dialog id="box"></dialog>
 <script>
+//<![CDATA[
 const PHONE='01794774751',WA='https://wa.me/88'+PHONE;
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
@@ -118,8 +121,10 @@ save('ak_p',products);render();openAdmin();
 }
 function home(){menu.style.display='none';$('box').close();scrollTo({top:0,behavior:'smooth'})}
 render();
+//]]>
 </script>
-<script type="module">
+<script type='module'>
+//<![CDATA[
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import {getFirestore,collection,doc,getDoc,setDoc,deleteDoc,onSnapshot,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import {getAuth,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
@@ -173,6 +178,8 @@ const img=f?await shrink(f):(p?p.img:'');
 await setDoc(ref(id),{id,name,price,old,img});
 });
 };
+//]]>
 </script>
+<div id='hide'><b:section id='main'/></div>
 </body>
 </html>
