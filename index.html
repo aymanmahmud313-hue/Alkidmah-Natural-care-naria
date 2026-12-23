@@ -1,12 +1,11 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE html>
-<html xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' b:responsive='true'>
+<!doctype html>
+<html lang="bn">
 <head>
-<meta charset='utf-8'/>
-<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>আল খিদমাহ ন্যাচারাল কেয়ার - নড়িয়া শাখা</title>
-<link href='https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&amp;display=swap' rel='stylesheet'/>
-<b:skin><![CDATA[
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
 :root{--o:#ff9800;--g:#14803c;--bg:#f5f6fa;--c:#fff;--t:#1d222b}
 *{box-sizing:border-box;margin:0;font-family:'Hind Siliguri',sans-serif}
 body{background:var(--bg);color:var(--t);padding-bottom:80px}
@@ -39,8 +38,12 @@ input,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border
 .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
 .item button{border:1px solid #ddd;background:#fff;border-radius:6px;padding:3px 10px}
 footer{background:var(--o);color:#fff;text-align:center;padding:22px;margin-top:24px}footer a{color:#fff}
-#hide{display:none}
-]]></b:skin>
+header{flex-wrap:wrap;padding:14px 12px 18px}
+header .ic:first-child{margin-right:auto}
+header b{order:9;flex:0 0 100%;font-size:clamp(22px,6.5vw,32px);line-height:1.4;margin-top:8px}
+header small{font-size:20px}
+.pic,.card h3{cursor:pointer}
+</style>
 </head>
 <body>
 <header>
@@ -59,7 +62,7 @@ footer{background:var(--o);color:#fff;text-align:center;padding:22px;margin-top:
 <h2>আমাদের পণ্য</h2>
 <div class="grid" id="grid"></div>
 </main>
-<footer>আল খিদমাহ ন্যাচারাল কেয়ার, নড়িয়া শাখা<br/><a class="tel">01794774751</a></footer>
+<footer>আল খিদমাহ ন্যাচারাল কেয়ার, নড়িয়া শাখা<br><a class="tel">01794774751</a><br><a href="mailto:alkhidmahnaturalcare.naria@gmail.com">alkhidmahnaturalcare.naria@gmail.com</a></footer>
 <nav>
 <button class="ic" onclick="home()" aria-label="হোম">🏠</button>
 <a class="ic call" aria-label="কল"></a>
@@ -68,7 +71,6 @@ footer{background:var(--o);color:#fff;text-align:center;padding:22px;margin-top:
 </nav>
 <dialog id="box"></dialog>
 <script>
-//<![CDATA[
 const PHONE='01794774751',WA='https://wa.me/88'+PHONE;
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
@@ -88,15 +90,16 @@ document.querySelectorAll('.wa').forEach(a=>{a.href=WA;a.target='_blank';a.inner
 document.querySelector('.tel').href='tel:'+PHONE;
 
 function render(){
-$('grid').innerHTML=products.map(p=>`<article class="card"><div class="pic">${p.img?`<img src="${p.img}" alt="">`:'🌿'}${p.old>p.price?`<span class="off">${Math.round((1-p.price/p.old)*100)}% ছাড়</span>`:''}</div><h3>${esc(p.name)}</h3><div class="price">৳${p.price} ${p.old>p.price?`<s>৳${p.old}</s>`:''}</div><div class="row"><button class="btn line" onclick="add(${p.id})">কার্টে রাখুন</button><button class="btn" onclick="add(${p.id});openCart()">অর্ডার করুন</button></div></article>`).join('');
+$('grid').innerHTML=products.map(p=>`<article class="card"><div class="pic" onclick="info(${p.id})">${p.img?`<img src="${p.img}" alt="">`:'🌿'}${p.old>p.price?`<span class="off">${Math.round((1-p.price/p.old)*100)}% ছাড়</span>`:''}</div><h3 onclick="info(${p.id})">${esc(p.name)}</h3><div class="price">৳${p.price} ${p.old>p.price?`<s>৳${p.old}</s>`:''}</div><div class="row"><button class="btn line" onclick="add(${p.id})">কার্টে রাখুন</button><button class="btn" onclick="add(${p.id});openCart()">অর্ডার করুন</button></div></article>`).join('');
 $('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
 }
+function info(id){const p=products.find(x=>x.id==id);show(`<h2>${esc(p.name)}</h2>${p.img?`<img src="${p.img}" alt="" style="width:100%;border-radius:12px">`:''}<div class="price">৳${p.price}</div><p style="white-space:pre-wrap;margin:8px 0">${esc(p.desc||'বিস্তারিত জানতে কল বা হোয়াটসঅ্যাপ করুন।')}</p><button class="btn" style="width:100%" onclick="add(${p.id});openCart()">অর্ডার করুন</button>`)}
 function add(id,n=1){cart[id]=(cart[id]||0)+n;if(cart[id]<1)delete cart[id];save('ak_c',cart);render()}
 function show(h){menu.style.display='none';$('box').innerHTML=h+'<button class="btn line" style="width:100%;margin-top:8px" onclick="box.close()">বন্ধ করুন</button>';if(!$('box').open)$('box').showModal()}
 const lines=()=>products.filter(p=>cart[p.id]);
 function openCart(){
 const total=lines().reduce((s,p)=>s+p.price*cart[p.id],0);
-show('<h2>আপনার কার্ট</h2>'+(total?lines().map(p=>`<div class="item"><span>${esc(p.name)}<br>৳${p.price} × ${cart[p.id]}</span><span><button onclick="add(${p.id},-1);openCart()">−</button> <button onclick="add(${p.id});openCart()">+</button></span></div>`).join('')+`<h3>মোট: ৳${total} (ডেলিভারি চার্জ আলাদা)</h3><input id="cn" placeholder="আপনার নাম"><input id="cp" type="tel" placeholder="মোবাইল নম্বর"><textarea id="ca" placeholder="পুরো ঠিকানা"></textarea><button class="btn" style="width:100%" onclick="order(${total})">হোয়াটসঅ্যাপে অর্ডার পাঠান</button>`:'<p>কার্ট খালি। পণ্য বেছে নিন।</p>'));
+show('<h2>আপনার কার্ট</h2>'+(total?lines().map(p=>`<div class="item"><span>${esc(p.name)}<br>৳${p.price} × ${cart[p.id]}</span><span><button onclick="add(${p.id},-1);openCart()">−</button> <button onclick="add(${p.id});openCart()">+</button></span></div>`).join('')+`<h3>মোট: ৳${total} (ডেলিভারি চার্জ আলাদা)</h3><input id="cn" placeholder="আপনার নাম"><input id="cp" type="tel" placeholder="মোবাইল নম্বর"><textarea id="ca" placeholder="পুরো ঠিকানা"></textarea><button id="ob" class="btn" style="width:100%;margin-bottom:8px" onclick="placeOrder(${total})">অনলাইনে অর্ডার করুন</button><button class="btn line" style="width:100%" onclick="order(${total})">হোয়াটসঅ্যাপে অর্ডার পাঠান</button>`:'<p>কার্ট খালি। পণ্য বেছে নিন।</p>'));
 }
 function order(total){
 const n=$('cn').value.trim(),p=$('cp').value.trim(),a=$('ca').value.trim();
@@ -105,9 +108,9 @@ const m=`নতুন অর্ডার\n${lines().map(x=>`${x.name} × ${cart[
 open(WA+'?text='+encodeURIComponent(m),'_blank');
 }
 function openAdmin(){
-show(`<h2>এডমিন প্যানেল</h2><input id="an" placeholder="পণ্যের নাম"><input id="ap" type="number" placeholder="দাম"><input id="ao" type="number" placeholder="আগের দাম"><input id="ai" type="file" accept="image/*"><input type="hidden" id="aid"><button class="btn" style="width:100%" onclick="saveProduct()">পণ্য সেভ করুন</button>`+products.map(p=>`<div class="item"><span>${esc(p.name)} - ৳${p.price}</span><span><button onclick="edit(${p.id})">এডিট</button> <button onclick="del(${p.id})">মুছুন</button></span></div>`).join(''));
+show(`<h2>এডমিন প্যানেল</h2><input id="an" placeholder="পণ্যের নাম"><input id="ap" type="number" placeholder="দাম"><input id="ao" type="number" placeholder="আগের দাম"><textarea id="ad" rows="4" placeholder="পণ্যের বিস্তারিত তথ্য"></textarea><input id="ai" type="file" accept="image/*"><input type="hidden" id="aid"><button class="btn" style="width:100%" onclick="saveProduct()">পণ্য সেভ করুন</button>`+products.map(p=>`<div class="item"><span>${esc(p.name)} - ৳${p.price}</span><span><button onclick="edit(${p.id})">এডিট</button> <button onclick="del(${p.id})">মুছুন</button></span></div>`).join(''));
 }
-function edit(id){const p=products.find(x=>x.id==id);$('aid').value=id;$('an').value=p.name;$('ap').value=p.price;$('ao').value=p.old||'';$('box').scrollTop=0}
+function edit(id){const p=products.find(x=>x.id==id);$('aid').value=id;$('an').value=p.name;$('ap').value=p.price;$('ao').value=p.old||'';$('ad').value=p.desc||'';$('box').scrollTop=0}
 function del(id){if(!confirm('পণ্যটি মুছবেন?'))return;products=products.filter(p=>p.id!=id);delete cart[id];save('ak_p',products);save('ak_c',cart);render();openAdmin()}
 async function shrink(f){const b=await createImageBitmap(f),c=document.createElement('canvas'),s=Math.min(1,500/b.width);c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.75)}
 async function saveProduct(){
@@ -116,17 +119,15 @@ if(!name||price<=0)return alert('নাম ও দাম দিন');
 const img=f?await shrink(f):null;
 let p=products.find(x=>x.id==id);
 if(!p)products.push(p={id:Date.now(),img:''});
-Object.assign(p,{name,price,old});if(img)p.img=img;
+Object.assign(p,{name,price,old,desc:$('ad').value.trim()});if(img)p.img=img;
 save('ak_p',products);render();openAdmin();
 }
 function home(){menu.style.display='none';$('box').close();scrollTo({top:0,behavior:'smooth'})}
 render();
-//]]>
 </script>
-<script type='module'>
-//<![CDATA[
+<script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import {getFirestore,collection,doc,getDoc,setDoc,deleteDoc,onSnapshot,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import {getFirestore,collection,doc,getDoc,setDoc,deleteDoc,onSnapshot,writeBatch,addDoc,getDocs,updateDoc,query,orderBy,limit,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import {getAuth,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 const app=initializeApp({
 apiKey:"AIzaSyDmPqDGME4TVi_DU9JqnNVybrMoLZdLZ-E",
@@ -146,6 +147,25 @@ products=s.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);
 render();
 },e=>console.error(e));
 
+window.placeOrder=async total=>{
+const name=$('cn').value.trim(),phone=$('cp').value.trim(),address=$('ca').value.trim();
+if(!name||!address||!/^[0-9+ -]{11,17}$/.test(phone))return alert('নাম, সঠিক মোবাইল (ইংরেজি সংখ্যায়) ও ঠিকানা দিন');
+const items=lines().map(x=>`${x.name} × ${cart[x.id]}`).join('\n');
+$('ob').disabled=true;
+try{
+await addDoc(collection(db,'orders'),{name,phone,address,items,total,status:'নতুন',time:serverTimestamp()});
+cart={};save('ak_c',cart);render();
+show('<h2>অর্ডার সফল হয়েছে</h2><p>ধন্যবাদ। আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব ইনশাআল্লাহ।</p>');
+}catch(e){console.error(e);$('ob').disabled=false;alert('অর্ডার যায়নি। হোয়াটসঅ্যাপে অর্ডার পাঠান।')}
+};
+window.showOrders=async()=>{
+try{
+const s=await getDocs(query(collection(db,'orders'),orderBy('time','desc'),limit(50)));
+show('<h2>অর্ডার তালিকা</h2>'+(s.empty?'<p>এখনো কোনো অর্ডার নেই।</p>':s.docs.map(d=>{const o=d.data();return `<div style="border-bottom:1px solid #ddd;padding:10px 0"><b>${esc(o.name)}</b> (${esc(o.status)})<br><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a><br>${esc(o.address)}<p style="white-space:pre-line">${esc(o.items)}</p><b>মোট: ৳${Number(o.total)}</b><br><small>${o.time?o.time.toDate().toLocaleString('bn-BD'):''}</small><div class="row"><button class="btn" onclick="done('${d.id}')">সম্পন্ন</button><button class="btn line" onclick="delOrder('${d.id}')">মুছুন</button></div></div>`}).join('')));
+}catch(e){console.error(e);alert('অর্ডার দেখা যায়নি: '+e.code)}
+};
+window.done=async id=>{try{await updateDoc(doc(db,'orders',id),{status:'সম্পন্ন'});showOrders()}catch(e){alert('হয়নি: '+e.code)}};
+window.delOrder=async id=>{if(!confirm('অর্ডারটি মুছবেন?'))return;try{await deleteDoc(doc(db,'orders',id));showOrders()}catch(e){alert('হয়নি: '+e.code)}};
 const panel=window.openAdmin;
 window.openAdmin=async()=>{
 await auth.authStateReady();
@@ -155,6 +175,7 @@ let ok=false;
 try{ok=(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){console.error(e)}
 if(!ok){show(`<h2>অনুমতি নেই</h2><p>Firestore-এ admins কালেকশনে এই UID দিয়ে ডকুমেন্ট বানান:</p><input readonly value="${u.uid}"><button class="btn" style="width:100%" onclick="logout()">লগআউট</button>`);return}
 panel();
+$('box').insertAdjacentHTML('afterbegin','<button class="btn" style="width:100%;margin-bottom:8px" onclick="showOrders()">অর্ডার দেখুন</button>');
 $('box').insertAdjacentHTML('afterbegin',(filled?'':'<button class="btn" style="width:100%;margin-bottom:8px" onclick="seed()">বর্তমান পণ্যগুলো ডাটাবেসে তুলুন (প্রথমবার)</button>')+'<button class="btn line" style="width:100%" onclick="logout()">লগআউট</button>');
 };
 window.login=async()=>{
@@ -170,16 +191,14 @@ if(confirm('পণ্যটি মুছবেন?'))run(()=>deleteDoc(ref(id)))
 };
 window.saveProduct=()=>{
 if(!filled)return alert('আগে পণ্যগুলো ডাটাবেসে তুলুন');
-const name=$('an').value.trim(),price=+$('ap').value,old=+$('ao').value,f=$('ai').files[0],id=+$('aid').value||Date.now();
+const name=$('an').value.trim(),price=+$('ap').value,old=+$('ao').value,desc=$('ad').value.trim(),f=$('ai').files[0],id=+$('aid').value||Date.now();
 if(!name||price<=0)return alert('নাম ও দাম দিন');
 run(async()=>{
 const p=products.find(x=>x.id==id);
 const img=f?await shrink(f):(p?p.img:'');
-await setDoc(ref(id),{id,name,price,old,img});
+await setDoc(ref(id),{id,name,price,old,img,desc});
 });
 };
-//]]>
 </script>
-<div id='hide'><b:section id='main'/></div>
 </body>
 </html>
